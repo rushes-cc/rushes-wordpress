@@ -1,0 +1,29 @@
+/*
+ * rushes video embeds: the player fills the content column at the video's
+ * own shape (16:9, 2.35:1, vertical...). Tall videos are capped so they fit
+ * on screen, and narrow to keep their shape.
+ */
+.rushes-embed {
+	position: relative;
+	width: min(100%, calc(85vh * var(--rushes-ratio, 1.7778)));
+	aspect-ratio: var(--rushes-ratio, 1.7778);
+	margin-inline: auto;
+}
+
+.rushes-embed > iframe {
+	position: absolute;
+	inset: 0;
+	width: 100%;
+	height: 100%;
+	max-width: none;
+	border: 0;
+}
+
+/*
+ * The embed block on themes with responsive embeds reserves a box of a fixed
+ * shape (16:9, 9:16...) above the player. The player sizes itself, so that
+ * box is removed.
+ */
+.wp-embed-responsive .wp-block-embed .wp-block-embed__wrapper:has(> .rushes-embed)::before {
+	display: none;
+}
