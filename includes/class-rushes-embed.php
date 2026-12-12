@@ -232,11 +232,17 @@ final class Rushes_Embed {
 	/**
 	 * Apply the site's player options to the player address.
 	 *
-	 * The address rushes returns already carries the creator's saved embed
-	 * settings in full, so options left to the video stay exactly as the
-	 * creator set them. When the site changes anything, `nosaved=1` tells
-	 * the player to use the address as given rather than re-reading the
-	 * saved settings, which would undo the change.
+	 * rushes hands out player addresses that follow the creator's saved
+	 * embed settings (`?v=2`): the player applies every saved setting the
+	 * address does not name itself. So the plugin names only the options
+	 * the site sets, "on" as `=1` and "off" as `=0`, and anything the
+	 * creator changes later on rushes still reaches the site.
+	 *
+	 * An older address (cached by WordPress before rushes moved to `v=2`)
+	 * carries the creator's settings in full instead: the plugin changes
+	 * the parameters the site sets and adds `nosaved=1`, so the player uses
+	 * the address as given rather than re-reading the saved settings, which
+	 * would undo the change.
 	 *
 	 * @param string                $src       Player address from rushes.
 	 * @param array<string, string> $overrides Player options.
@@ -254,6 +260,7 @@ final class Rushes_Embed {
 			// Kept encoded as rushes wrote them, so nothing is re-encoded differently.
 			$params[ rawurldecode( $bits[0] ) ] = isset( $bits[1] ) ? $bits[1] : '';
 		}
+		$follows_saved = isset( $params['v'] ) && '2' === $params['v'];
 
 		foreach ( Rushes_Options::toggles() as $key => $def ) {
 			if ( Rushes_Options::INHERIT === $overrides[ $key ] ) {
@@ -262,6 +269,8 @@ final class Rushes_Embed {
 			$flag_on = ( '1' === $overrides[ $key ] ) !== $def[2];
 			if ( $flag_on ) {
 				$params[ $def[0] ] = '1';
+			} elseif ( $follows_saved ) {
+				$params[ $def[0] ] = '0';
 			} else {
 				unset( $params[ $def[0] ] );
 			}
@@ -274,7 +283,9 @@ final class Rushes_Embed {
 		if ( Rushes_Options::INHERIT !== $overrides['start'] ) {
 			$params['t'] = $overrides['start'];
 		}
-		$params['nosaved'] = '1';
+		if ( ! $follows_saved ) {
+			$params['nosaved'] = '1';
+		}
 
 		$pairs = array();
 		foreach ( $params as $name => $value ) {
