@@ -13,9 +13,13 @@ site owners; this file is for working on it.
   and wraps it in `.rushes-embed`, which takes the video's shape
   (`assets/rushes-embed.css`).
 - Player options (Settings > rushes, and the `[rushes]` shortcode) are
-  applied to the player address. The oEmbed answer already carries the
-  creator's saved settings, so the plugin only changes the parameters the
-  site sets, then adds `nosaved=1` so the player uses the address as given.
+  applied to the player address. rushes answers with an address that
+  follows the creator's saved settings (`/embed/{id}?v=2`), so the plugin
+  names only the options the site sets: "on" as `=1`, "off" as `=0`.
+  Everything else, and anything the creator changes later, still comes
+  from rushes. An older address that WordPress cached before `v=2` carries
+  the settings in full: the plugin changes the parameters the site sets
+  and adds `nosaved=1` so the player uses the address as given.
 - Options are limited to ones any rushes plan can change. Plan-gated flags
   (`norushes`) are never added: the player honours them as given.
 - `assets/rushes-block.js` registers a "rushes" variation of the core embed
