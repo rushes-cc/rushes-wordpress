@@ -58,7 +58,7 @@ final class Rushes_Embed {
 	 */
 	public static function register_style() {
 		wp_register_style(
-			'rushes-video-embeds',
+			'rushes-cc-video-embeds',
 			RUSHES_VIDEO_EMBEDS_URL . 'assets/rushes-embed.css',
 			array(),
 			RUSHES_VIDEO_EMBEDS_VERSION
@@ -70,7 +70,7 @@ final class Rushes_Embed {
 	 */
 	public static function enqueue_editor_style() {
 		if ( is_admin() ) {
-			wp_enqueue_style( 'rushes-video-embeds' );
+			wp_enqueue_style( 'rushes-cc-video-embeds' );
 		}
 	}
 
@@ -79,7 +79,7 @@ final class Rushes_Embed {
 	 */
 	public static function enqueue_block_variation() {
 		wp_enqueue_script(
-			'rushes-video-embeds-block',
+			'rushes-cc-video-embeds-block',
 			RUSHES_VIDEO_EMBEDS_URL . 'assets/rushes-block.js',
 			array( 'wp-blocks', 'wp-dom-ready', 'wp-element', 'wp-i18n' ),
 			RUSHES_VIDEO_EMBEDS_VERSION,
@@ -165,7 +165,7 @@ final class Rushes_Embed {
 			return $html;
 		}
 		$src = self::apply_overrides( $player['src'], $overrides );
-		wp_enqueue_style( 'rushes-video-embeds' );
+		wp_enqueue_style( 'rushes-cc-video-embeds' );
 
 		return sprintf(
 			'<div class="rushes-embed" style="%1$s"><iframe src="%2$s" width="%3$d" height="%4$d" title="%5$s" loading="lazy" frameborder="0" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>',
@@ -207,7 +207,7 @@ final class Rushes_Embed {
 			'src'    => $attrs['src'],
 			'width'  => $width,
 			'height' => $height,
-			'title'  => isset( $attrs['title'] ) ? $attrs['title'] : __( 'rushes video', 'rushes-video-embeds' ),
+			'title'  => isset( $attrs['title'] ) ? $attrs['title'] : __( 'rushes video', 'rushes-cc-video-embeds' ),
 		);
 	}
 

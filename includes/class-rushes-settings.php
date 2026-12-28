@@ -15,7 +15,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 final class Rushes_Settings {
 
 	/** Settings page slug. */
-	const PAGE = 'rushes-video-embeds';
+	const PAGE = 'rushes-cc-video-embeds';
 
 	/**
 	 * Hook up the page.
@@ -31,7 +31,7 @@ final class Rushes_Settings {
 	 */
 	public static function add_page() {
 		add_options_page(
-			__( 'rushes video embeds', 'rushes-video-embeds' ),
+			__( 'rushes.cc video embeds', 'rushes-cc-video-embeds' ),
 			'rushes',
 			'manage_options',
 			self::PAGE,
@@ -47,7 +47,7 @@ final class Rushes_Settings {
 	 */
 	public static function action_links( $links ) {
 		$url = admin_url( 'options-general.php?page=' . self::PAGE );
-		array_unshift( $links, '<a href="' . esc_url( $url ) . '">' . esc_html__( 'Settings', 'rushes-video-embeds' ) . '</a>' );
+		array_unshift( $links, '<a href="' . esc_url( $url ) . '">' . esc_html__( 'Settings', 'rushes-cc-video-embeds' ) . '</a>' );
 		return $links;
 	}
 
@@ -67,7 +67,7 @@ final class Rushes_Settings {
 
 		add_settings_section(
 			'rushes_player',
-			__( 'Player options', 'rushes-video-embeds' ),
+			__( 'Player options', 'rushes-cc-video-embeds' ),
 			array( __CLASS__, 'render_section' ),
 			self::PAGE
 		);
@@ -104,8 +104,8 @@ final class Rushes_Settings {
 	 * Section intro.
 	 */
 	public static function render_section() {
-		echo '<p>' . esc_html__( 'These apply to every rushes video on this site. Anything left on "Video\'s setting" follows the embed settings the creator chose on rushes, so you only change what you need to.', 'rushes-video-embeds' ) . '</p>';
-		echo '<p>' . esc_html__( 'Browsers only autoplay videos that start muted, so turn on "Start muted" with "Autoplay".', 'rushes-video-embeds' ) . '</p>';
+		echo '<p>' . esc_html__( 'These apply to every rushes video on this site. Anything left on "Video\'s setting" follows the embed settings the creator chose on rushes, so you only change what you need to.', 'rushes-cc-video-embeds' ) . '</p>';
+		echo '<p>' . esc_html__( 'Browsers only autoplay videos that start muted, so turn on "Start muted" with "Autoplay".', 'rushes-cc-video-embeds' ) . '</p>';
 	}
 
 	/**
@@ -116,9 +116,9 @@ final class Rushes_Settings {
 	public static function render_toggle( $args ) {
 		$current = Rushes_Options::site()[ $args['key'] ];
 		$choices = array(
-			Rushes_Options::INHERIT => __( "Video's setting", 'rushes-video-embeds' ),
-			'1'                     => __( 'On', 'rushes-video-embeds' ),
-			'0'                     => __( 'Off', 'rushes-video-embeds' ),
+			Rushes_Options::INHERIT => __( "Video's setting", 'rushes-cc-video-embeds' ),
+			'1'                     => __( 'On', 'rushes-cc-video-embeds' ),
+			'0'                     => __( 'Off', 'rushes-cc-video-embeds' ),
 		);
 		printf(
 			'<select id="%1$s" name="%2$s">',
@@ -148,7 +148,7 @@ final class Rushes_Settings {
 			esc_attr( $args['label_for'] ),
 			esc_attr( Rushes_Options::OPTION . '[' . $args['key'] . ']' ),
 			esc_attr( '' === $current ? '' : '#' . $current ),
-			esc_html__( "Leave empty to use the video's colour.", 'rushes-video-embeds' )
+			esc_html__( "Leave empty to use the video's colour.", 'rushes-cc-video-embeds' )
 		);
 	}
 
@@ -160,18 +160,18 @@ final class Rushes_Settings {
 			return;
 		}
 		echo '<div class="wrap">';
-		echo '<h1>' . esc_html__( 'rushes video embeds', 'rushes-video-embeds' ) . '</h1>';
-		echo '<p>' . esc_html__( 'Paste a rushes video link on its own line in any post or page, or use the rushes block, and it becomes the player.', 'rushes-video-embeds' ) . '</p>';
+		echo '<h1>' . esc_html__( 'rushes.cc video embeds', 'rushes-cc-video-embeds' ) . '</h1>';
+		echo '<p>' . esc_html__( 'Paste a rushes video link on its own line in any post or page, or use the rushes block, and it becomes the player.', 'rushes-cc-video-embeds' ) . '</p>';
 		echo '<form action="options.php" method="post">';
 		settings_fields( self::PAGE );
 		do_settings_sections( self::PAGE );
 		submit_button();
 		echo '</form>';
 
-		echo '<h2>' . esc_html__( 'Options for one video', 'rushes-video-embeds' ) . '</h2>';
-		echo '<p>' . esc_html__( 'To change the options for a single video, use the shortcode. Each option takes on or off; anything left out follows the settings above.', 'rushes-video-embeds' ) . '</p>';
+		echo '<h2>' . esc_html__( 'Options for one video', 'rushes-cc-video-embeds' ) . '</h2>';
+		echo '<p>' . esc_html__( 'To change the options for a single video, use the shortcode. Each option takes on or off; anything left out follows the settings above.', 'rushes-cc-video-embeds' ) . '</p>';
 		echo '<p><code>[rushes url="https://www.rushes.cc/video/…" autoplay="on" muted="on" title="off"]</code></p>';
-		echo '<p>' . esc_html__( 'Options: title, profile, username, autoplay, muted, loop, controls (on shows them, off hides them), primary and accent (a colour such as #ff5500), and start (a time such as 1:30).', 'rushes-video-embeds' ) . '</p>';
+		echo '<p>' . esc_html__( 'Options: title, profile, username, autoplay, muted, loop, controls (on shows them, off hides them), primary and accent (a colour such as #ff5500), and start (a time such as 1:30).', 'rushes-cc-video-embeds' ) . '</p>';
 		echo '</div>';
 	}
 }

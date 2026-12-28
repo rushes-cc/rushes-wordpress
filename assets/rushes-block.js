@@ -1,5 +1,5 @@
 /**
- * rushes video embeds: a "rushes" entry in the block inserter, next to
+ * rushes.cc video embeds: a "rushes" entry in the block inserter, next to
  * YouTube and Vimeo. It is the standard embed block, so pasting a rushes
  * link anywhere in the editor gives the same block.
  */
@@ -21,8 +21,8 @@
 			name: 'rushes',
 			title: 'rushes',
 			icon: icon,
-			description: __( 'Embed a video from rushes.', 'rushes-video-embeds' ),
-			keywords: [ 'rushes', __( 'video', 'rushes-video-embeds' ), __( 'film', 'rushes-video-embeds' ) ],
+			description: __( 'Embed a video from rushes.', 'rushes-cc-video-embeds' ),
+			keywords: [ 'rushes', __( 'video', 'rushes-cc-video-embeds' ), __( 'film', 'rushes-cc-video-embeds' ) ],
 			patterns: [ /^https?:\/\/(www\.)?rushes\.cc\/(video|embed)\/.+/i ],
 			attributes: { providerNameSlug: 'rushes', responsive: true },
 			isActive: function ( blockAttributes ) {

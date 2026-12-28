@@ -37,13 +37,13 @@ final class Rushes_Options {
 	 */
 	public static function toggles() {
 		return array(
-			'title'    => array( 'title', __( 'Show the title', 'rushes-video-embeds' ), false ),
-			'profile'  => array( 'profile', __( 'Show the profile picture', 'rushes-video-embeds' ), false ),
-			'username' => array( 'username', __( 'Show the username', 'rushes-video-embeds' ), false ),
-			'autoplay' => array( 'autoplay', __( 'Autoplay', 'rushes-video-embeds' ), false ),
-			'muted'    => array( 'muted', __( 'Start muted', 'rushes-video-embeds' ), false ),
-			'loop'     => array( 'loop', __( 'Loop', 'rushes-video-embeds' ), false ),
-			'controls' => array( 'nocontrols', __( 'Show the controls', 'rushes-video-embeds' ), true ),
+			'title'    => array( 'title', __( 'Show the title', 'rushes-cc-video-embeds' ), false ),
+			'profile'  => array( 'profile', __( 'Show the profile picture', 'rushes-cc-video-embeds' ), false ),
+			'username' => array( 'username', __( 'Show the username', 'rushes-cc-video-embeds' ), false ),
+			'autoplay' => array( 'autoplay', __( 'Autoplay', 'rushes-cc-video-embeds' ), false ),
+			'muted'    => array( 'muted', __( 'Start muted', 'rushes-cc-video-embeds' ), false ),
+			'loop'     => array( 'loop', __( 'Loop', 'rushes-cc-video-embeds' ), false ),
+			'controls' => array( 'nocontrols', __( 'Show the controls', 'rushes-cc-video-embeds' ), true ),
 		);
 	}
 
@@ -54,8 +54,8 @@ final class Rushes_Options {
 	 */
 	public static function colours() {
 		return array(
-			'primary' => array( 'primary', __( 'Primary colour', 'rushes-video-embeds' ) ),
-			'accent'  => array( 'accent', __( 'Accent colour', 'rushes-video-embeds' ) ),
+			'primary' => array( 'primary', __( 'Primary colour', 'rushes-cc-video-embeds' ) ),
+			'accent'  => array( 'accent', __( 'Accent colour', 'rushes-cc-video-embeds' ) ),
 		);
 	}
 
