@@ -46,9 +46,11 @@ rushes [terms of service](https://www.rushes.cc/terms) and [privacy policy](http
 
 Video page links (`https://www.rushes.cc/video/…`) and player links (`https://www.rushes.cc/embed/…`) for public and unlisted videos.
 
-= I changed my embed settings on rushes, but my site still shows the old ones. =
+= I changed my embed settings on rushes. Do I need to update my site? =
 
-WordPress keeps the player it was given for a while. Open the post in the editor and update it to fetch the player again.
+No. The player reads the video's saved settings each time the page is loaded. Anything you've set under Settings > rushes, or in a shortcode, still takes priority.
+
+WordPress does keep the video's shape and its title for screen readers for a while. If you rename a video, or replace it with one of a different shape, open the post in the editor and update it to refresh them.
 
 = Why doesn't autoplay work? =
 

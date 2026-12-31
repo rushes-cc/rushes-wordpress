@@ -32,6 +32,28 @@ final class Rushes_Embed {
 	/** Hosts the player may come from. */
 	const PLAYER_HOSTS = array( 'rushes.cc', 'www.rushes.cc' );
 
+	/** The only markup this plugin puts on a page: the player, or a link. */
+	const ALLOWED_HTML = array(
+		'div'    => array(
+			'class' => true,
+			'style' => true,
+		),
+		'iframe' => array(
+			'src'             => true,
+			'width'           => true,
+			'height'          => true,
+			'title'           => true,
+			'loading'         => true,
+			'frameborder'     => true,
+			'allow'           => true,
+			'allowfullscreen' => true,
+			'referrerpolicy'  => true,
+		),
+		'a'      => array(
+			'href' => true,
+		),
+	);
+
 	/**
 	 * Hook everything up.
 	 */
@@ -107,7 +129,7 @@ final class Rushes_Embed {
 			$embed     = Rushes_Options::sanitize( (array) json_decode( $attr['rushes_overrides'], true ) );
 			$overrides = Rushes_Options::merge( $overrides, $embed );
 		}
-		return self::render( $html, $overrides );
+		return self::escape( self::render( $html, $overrides, $url ) );
 	}
 
 	/**
@@ -135,7 +157,11 @@ final class Rushes_Embed {
 			$embed_attr['rushes_overrides'] = wp_json_encode( $overrides );
 		}
 		$html = $GLOBALS['wp_embed']->shortcode( $embed_attr, $url );
-		return is_string( $html ) ? $html : '';
+
+		// The options were applied in filter_embed_html(). Rendering again with
+		// none keeps the player as it is and drops anything that isn't one.
+		$html = self::render( is_string( $html ) ? $html : '', Rushes_Options::sanitize( array() ), $url );
+		return self::escape( $html );
 	}
 
 	/**
@@ -151,18 +177,19 @@ final class Rushes_Embed {
 	/**
 	 * Rebuild the player from the oEmbed HTML.
 	 *
-	 * Only a rushes player address is used; anything else is returned as it
-	 * came. The markup is written here rather than passed through, so
-	 * nothing but the player can reach the page.
+	 * Only a rushes player address is used. The markup is written here rather
+	 * than passed through, and without a player the visitor gets a plain link
+	 * to the video, so nothing else in the response can reach the page.
 	 *
 	 * @param string                $html      oEmbed HTML (or our own, from an earlier pass).
 	 * @param array<string, string> $overrides Player options to apply.
+	 * @param string                $url       The rushes link that was embedded.
 	 * @return string
 	 */
-	public static function render( $html, $overrides ) {
+	public static function render( $html, $overrides, $url ) {
 		$player = self::read_player( $html );
 		if ( null === $player ) {
-			return $html;
+			return sprintf( '<a href="%1$s">%2$s</a>', esc_url( $url ), esc_html( $url ) );
 		}
 		$src = self::apply_overrides( $player['src'], $overrides );
 		wp_enqueue_style( 'rushes-cc-video-embeds' );
@@ -175,6 +202,31 @@ final class Rushes_Embed {
 			$player['height'],
 			esc_attr( $player['title'] )
 		);
+	}
+
+	/**
+	 * Escape finished markup for output: the player or a link, nothing else.
+	 *
+	 * @param string $html Markup from render().
+	 * @return string
+	 */
+	private static function escape( $html ) {
+		add_filter( 'safe_style_css', array( __CLASS__, 'allow_ratio_property' ) );
+		$html = wp_kses( $html, self::ALLOWED_HTML, array( 'http', 'https' ) );
+		remove_filter( 'safe_style_css', array( __CLASS__, 'allow_ratio_property' ) );
+		return $html;
+	}
+
+	/**
+	 * Lets the player's own shape property through wp_kses(). Only hooked
+	 * while escape() runs.
+	 *
+	 * @param string[] $properties CSS properties WordPress allows inline.
+	 * @return string[]
+	 */
+	public static function allow_ratio_property( $properties ) {
+		$properties[] = '--rushes-ratio';
+		return $properties;
 	}
 
 	/**
