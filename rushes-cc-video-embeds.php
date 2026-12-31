@@ -1,6 +1,6 @@
 <?php
 /**
- * Plugin Name:       rushes video embeds
+ * Plugin Name:       rushes.cc video embeds
  * Plugin URI:        https://github.com/rushes-cc/rushes-wordpress
  * Description:       Paste a rushes video link into a post or page and it becomes the rushes player, sized to the video's own shape.
  * Version:           1.0.0
@@ -10,7 +10,7 @@
  * Author URI:        https://www.rushes.cc
  * License:           GPL-2.0-or-later
  * License URI:       https://www.gnu.org/licenses/gpl-2.0.html
- * Text Domain:       rushes-video-embeds
+ * Text Domain:       rushes-cc-video-embeds
  *
  * @package RushesVideoEmbeds
  */

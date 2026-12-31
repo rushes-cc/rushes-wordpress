@@ -1,4 +1,4 @@
-=== rushes video embeds ===
+=== rushes.cc video embeds ===
 Contributors: rushescc
 Tags: video, embed, oembed, film, player
 Requires at least: 6.0

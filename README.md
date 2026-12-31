@@ -1,4 +1,4 @@
-# rushes video embeds for WordPress
+# rushes.cc video embeds for WordPress
 
 A WordPress plugin that turns rushes video links into the rushes player.
 `readme.txt` is the wordpress.org listing and describes what it does for
@@ -27,9 +27,9 @@ site owners; this file is for working on it.
 
 ## Releasing to wordpress.org
 
-1. Bump the version in `rushes-video-embeds.php` (header and constant) and
+1. Bump the version in `rushes-cc-video-embeds.php` (header and constant) and
    `Stable tag` in `readme.txt`, and add a changelog entry.
-2. Zip the plugin as a folder called `rushes-video-embeds`, leaving out the
+2. Zip the plugin as a folder called `rushes-cc-video-embeds`, leaving out the
    files listed in `.distignore`.
 3. The first release is submitted at wordpress.org/plugins/developers/add/;
    later releases go through the SVN repository wordpress.org gives you.

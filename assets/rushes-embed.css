@@ -1,5 +1,5 @@
 /*
- * rushes video embeds: the player fills the content column at the video's
+ * rushes.cc video embeds: the player fills the content column at the video's
  * own shape (16:9, 2.35:1, vertical...). Tall videos are capped so they fit
  * on screen, and narrow to keep their shape.
  */
